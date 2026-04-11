@@ -1,40 +1,28 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Montserrat } from "next/font/google";
+import { Syne, Outfit } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/navigation/Navbar";
 import Footer from "@/components/navigation/Footer";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 
-const playfair = Playfair_Display({
-  variable: "--font-serif",
+const syne = Syne({
+  variable: "--font-heading",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const montserrat = Montserrat({
-  variable: "--font-sans",
+const outfit = Outfit({
+  variable: "--font-body",
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  weight: ["300", "400", "500", "600"],
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "MERCAVELLE | Bespoke Digital Transition",
+    default: "MERCAVELLE | Digital Cyber-Couture",
     template: "%s | MERCAVELLE",
   },
-  description: "High-end digital transformation agency specializing in Marketplace Mastery and Bespoke Architecture. Elevating business scaling to a luxury standard.",
-  openGraph: {
-    title: "MERCAVELLE",
-    description: "Bespoke Digital Transition & Scaling",
-    url: "https://mercavelle.com",
-    siteName: "MERCAVELLE",
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "MERCAVELLE",
-    description: "Bespoke Digital Transition & Scaling",
-  },
+  description: "Elite digital transformation and scaling for legendary brands. Cyber-Couture architecture for the next generation of marketplace mastery.",
 };
 
 export default function RootLayout({
@@ -45,9 +33,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${montserrat.variable} h-full antialiased scroll-smooth`}
+      className={`${syne.variable} ${outfit.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="bg-background text-foreground font-sans selection:bg-accent selection:text-background">
+      <body className="bg-background text-foreground font-body selection:bg-accent selection:text-background">
+        <div className="fixed inset-0 z-[-1] bg-[url('/noise.png')] opacity-[0.03] pointer-events-none" />
         <SmoothScroll>
           <Navbar />
           <main className="min-h-screen">

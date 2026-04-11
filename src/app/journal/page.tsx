@@ -3,32 +3,33 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 
 const articles = [
   {
-    date: "April 10, 2026",
-    title: "The Architecture of a Premium Marketplace",
+    date: "APL 10.26",
+    title: "THE ARCHITECTURE OF A PREMIUM MARKETPLACE",
     category: "Mastery",
     image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=2070&auto=format&fit=crop",
     slug: "architecture-premium-marketplace",
   },
   {
-    date: "March 28, 2026",
-    title: "Why Visual Identity is the New Business Logic",
+    date: "MAR 28.26",
+    title: "WHY VISUAL IDENTITY IS THE NEW BUSINESS LOGIC",
     category: "Studio",
     image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1964&auto=format&fit=crop",
     slug: "visual-identity-business-logic",
   },
   {
-    date: "March 15, 2026",
-    title: "The Ethical Impact of AI in Luxury Digitalisation",
-    category: "AI",
+    date: "MAR 15.26",
+    title: "THE ETHICAL IMPACT OF AI IN LUXURY DIGITALISATION",
+    category: "Neural",
     image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop",
     slug: "ethical-impact-ai-luxury",
   },
   {
-    date: "February 20, 2026",
-    title: "Scaling Without Dilution: The Origin Story",
+    date: "FEB 20.26",
+    title: "SCALING WITHOUT DILUTION: THE ORIGIN PROTOCOL",
     category: "Legacy",
     image: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop",
     slug: "scaling-without-dilution",
@@ -37,59 +38,72 @@ const articles = [
 
 export default function Journal() {
   return (
-    <div className="min-h-screen pt-32 pb-20 bg-background text-foreground">
-      <div className="container mx-auto px-6">
+    <div className="min-h-screen pt-40 pb-20 bg-background text-foreground overflow-hidden relative">
+      <div className="absolute inset-0 cyber-grid opacity-5 pointer-events-none" />
+      
+      <div className="container mx-auto px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
-          className="mb-32 border-b border-white/10 pb-12"
+          className="mb-40 border-b border-white/5 pb-16"
         >
-          <span className="text-xs uppercase tracking-[0.5em] text-accent mb-4 block">The Journal</span>
-          <h1 className="mb-4">The Weekly <span className="italic">Muse</span></h1>
-          <p className="text-foreground/50 font-sans font-light text-lg">
-            Editorial insights on digital transformation, luxury marketing, and the future of commerce.
+          <span className="inline-block px-4 py-1.5 rounded-full border border-gold/10 bg-gold/5 backdrop-blur-md text-[10px] uppercase tracking-[0.4em] text-gold font-heading font-bold mb-10">
+            The Journal
+          </span>
+          <h1 className="text-5xl md:text-8xl font-heading font-black tracking-tighter leading-none text-white italic">
+            THE GILDED <br />
+            <span className="not-italic text-transparent bg-clip-text bg-gradient-to-r from-gold to-white">INSIGHTS.</span>
+          </h1>
+          <p className="mt-12 text-foreground/40 font-body text-lg md:text-xl max-w-2xl leading-relaxed">
+            Sovereign perspectives on gilded dominance, luxury architecture, and the neural future of global commerce.
           </p>
         </motion.div>
 
-        <div className="space-y-32">
+        <div className="grid grid-cols-1 gap-24">
           {articles.map((article, index) => (
             <motion.article
               key={article.slug}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: index * 0.1 }}
-              className="group grid grid-cols-1 md:grid-cols-12 gap-12 items-center"
+              transition={{ duration: 0.8 }}
+              className="group relative"
             >
-              <div className="md:col-span-5 relative aspect-[16/10] overflow-hidden rounded-lg">
-                <Image
-                  src={article.image}
-                  alt={article.title}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-black/20" />
-              </div>
-              <div className="md:col-span-7">
-                <div className="flex items-center gap-6 mb-6">
-                  <span className="text-[10px] uppercase tracking-[0.3em] text-accent">{article.category}</span>
-                  <div className="w-12 h-[1px] bg-white/10" />
-                  <span className="text-[10px] uppercase tracking-widest text-white/30">{article.date}</span>
+              <Link href={`/journal/${article.slug}`} className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div className="lg:col-span-5 aspect-[16/10] relative glass rounded-[3rem] overflow-hidden p-3 border-white/5 hover:border-gold/30 transition-all duration-700">
+                  <div className="relative w-full h-full rounded-[2.5rem] overflow-hidden">
+                    <Image
+                      src={article.image}
+                      alt={article.title}
+                      fill
+                      className="object-cover transition-transform duration-1000 group-hover:scale-110 grayscale group-hover:grayscale-0"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60" />
+                  </div>
                 </div>
-                <h2 className="text-3xl md:text-5xl font-serif mb-8 group-hover:text-accent transition-colors duration-500 max-w-2xl leading-tight">
-                  <Link href={`/journal/${article.slug}`}>
+                
+                <div className="lg:col-span-7 space-y-8">
+                  <div className="flex items-center gap-6">
+                    <span className="text-[10px] uppercase tracking-[0.4em] text-gold font-heading font-bold">{article.category}</span>
+                    <div className="w-12 h-[1px] bg-white/10" />
+                    <span className="text-[10px] uppercase tracking-[0.4em] text-white/20 font-heading font-bold">{article.date}</span>
+                  </div>
+                  
+                  <h2 className="text-4xl md:text-6xl font-heading font-black tracking-tighter text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-gold group-hover:to-white transition-all duration-500 leading-none">
                     {article.title}
-                  </Link>
-                </h2>
-                <Link 
-                  href={`/journal/${article.slug}`}
-                  className="inline-flex items-center gap-4 text-xs uppercase tracking-widest text-white/50 group-hover:text-white transition-colors"
-                >
-                  Read Article
-                  <div className="w-6 h-[1px] bg-white/20 group-hover:w-12 transition-all duration-500" />
-                </Link>
-              </div>
+                  </h2>
+                  
+                  <div className="flex items-center gap-4 text-white/40 group-hover:text-gold transition-colors font-heading font-bold text-[10px] uppercase tracking-[0.4em]">
+                    Access Intelligence <ArrowUpRight size={14} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                  </div>
+                </div>
+              </Link>
+              
+              {/* Decorative line between articles */}
+              {index !== articles.length - 1 && (
+                <div className="absolute -bottom-12 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-gold/10 to-transparent" />
+              )}
             </motion.article>
           ))}
         </div>

@@ -2,65 +2,99 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { Command, Globe, Mail, Share2, ArrowUpRight } from "lucide-react";
 
 export default function Footer() {
+  const currentYear = new Date().getFullYear();
+
   return (
-    <footer className="bg-muted-bg text-foreground pt-32 pb-12 border-t border-white/5">
-      <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-16 mb-24">
-          {/* Brand & Newsletter */}
-          <div className="md:col-span-2">
-            <h2 className="text-4xl font-serif mb-8 tracking-tighter">MERCAVELLE</h2>
-            <p className="text-foreground/50 max-w-sm mb-12 font-sans font-light">
-              Elevating the digital presence of world-class businesses. From the Italian markets to French design excellence.
+    <footer className="bg-background pt-40 pb-12 border-t border-white/5 relative overflow-hidden text-foreground">
+      {/* Background Glow - Gold dominant */}
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[60%] h-[60%] bg-gold/5 blur-[120px] rounded-full pointer-events-none" />
+
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-40">
+          {/* Brand Column */}
+          <div className="lg:col-span-5 space-y-12">
+            <Link href="/" className="group flex items-center gap-3 text-3xl font-heading font-black tracking-tighter text-white">
+              <Command size={24} className="text-gold" />
+              <span>MERCAVELLE</span>
+            </Link>
+            <p className="max-w-md text-foreground/40 font-body text-lg leading-relaxed">
+              The benchmark for gilded transition. We architect the future for legacy houses, ensuring their <span className="text-gold">Absolute Dominance</span> in the next generation of commerce.
             </p>
-            <div className="space-y-4">
-              <h4 className="text-xs uppercase tracking-[0.3em] text-accent">The Weekly Muse</h4>
-              <form className="flex gap-4 max-w-md">
-                <input
-                  type="email"
-                  placeholder="Inscribe your email"
-                  className="bg-transparent border-b border-foreground/20 py-2 flex-grow focus:outline-none focus:border-accent transition-colors font-sans text-sm font-light"
-                />
-                <button type="submit" className="text-xs uppercase tracking-widest hover:text-accent transition-colors">
-                  Join
-                </button>
-              </form>
+            <div className="flex gap-6">
+              {[Globe, Mail, Share2].map((Icon, i) => (
+                <motion.a
+                  key={i}
+                  href="#"
+                  whileHover={{ y: -5, color: "var(--gold)" }}
+                  className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/40 transition-colors"
+                >
+                  <Icon size={18} />
+                </motion.a>
+              ))}
             </div>
           </div>
 
-          {/* Sitemaps */}
-          <div>
-            <h4 className="text-xs uppercase tracking-[0.3em] text-accent mb-8">Navigation</h4>
-            <ul className="space-y-4 text-sm font-light text-foreground/70">
-              <li><Link href="/transformation" className="hover:text-accent transition-colors">The Transformation</Link></li>
-              <li><Link href="/studio" className="hover:text-accent transition-colors">The Studio</Link></li>
-              <li><Link href="/origin" className="hover:text-accent transition-colors">The Origin</Link></li>
-              <li><Link href="/journal" className="hover:text-accent transition-colors">The Journal</Link></li>
-            </ul>
-          </div>
+          {/* Links Columns */}
+          <div className="lg:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-12">
+            <div className="space-y-8">
+              <h4 className="text-[10px] uppercase tracking-[0.4em] font-heading font-bold text-white">Navigation</h4>
+              <ul className="space-y-4">
+                {["Evolution", "The Studio", "The Origin", "Journal"].map((item) => (
+                  <li key={item}>
+                    <Link href={`/${item.toLowerCase().replace(" ", "")}`} className="text-sm font-body text-foreground/40 hover:text-gold transition-colors flex items-center gap-2 group">
+                      {item} <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <div>
-            <h4 className="text-xs uppercase tracking-[0.3em] text-accent mb-8">The Vault</h4>
-            <ul className="space-y-4 text-sm font-light text-foreground/70">
-              <li><Link href="/vault/privacy" className="hover:text-accent transition-colors">Privacy Policy</Link></li>
-              <li><Link href="/vault/terms" className="hover:text-accent transition-colors">Terms of Service</Link></li>
-              <li><Link href="/vault/cookies" className="hover:text-accent transition-colors">Cookie Policy</Link></li>
-              <li><Link href="/concierge" className="hover:text-accent transition-colors">Concierge</Link></li>
-            </ul>
+            <div className="space-y-8">
+              <h4 className="text-[10px] uppercase tracking-[0.4em] font-heading font-bold text-white">Offices</h4>
+              <ul className="space-y-4 text-sm font-body text-foreground/40 leading-relaxed">
+                <li>Mumbai Hub<br/><span className="text-[10px] text-accent/40 uppercase tracking-widest">Main Studio</span></li>
+                <li>London Node<br/><span className="text-[10px] text-accent/40 uppercase tracking-widest">Client Strategy</span></li>
+                <li>Digital Realm<br/><span className="text-[10px] text-accent/40 uppercase tracking-widest">Meta Presence</span></li>
+              </ul>
+            </div>
+
+            <div className="space-y-8 col-span-2 md:col-span-1">
+              <h4 className="text-[10px] uppercase tracking-[0.4em] font-heading font-bold text-white">Newsletter</h4>
+              <div className="flex flex-col gap-4">
+                <p className="text-[10px] text-foreground/40 uppercase tracking-widest leading-relaxed">Join the inner circle for gilded updates.</p>
+                <div className="relative">
+                  <input 
+                    type="email" 
+                    placeholder="EMAIL ADDRESS" 
+                    className="w-full bg-transparent border-b border-white/10 pb-4 text-[10px] tracking-[0.3em] font-heading focus:outline-none focus:border-gold transition-colors"
+                  />
+                  <button className="absolute right-0 bottom-4 text-gold hover:scale-110 transition-transform">
+                    <ArrowUpRight size={20} />
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5">
-          <p className="text-[10px] uppercase tracking-widest text-foreground/30 mb-4 md:mb-0">
-            © 2026 MERCAVELLE. ALL RIGHTS RESERVED.
-          </p>
-          <div className="flex gap-8 text-[10px] uppercase tracking-widest text-foreground/30">
-            <a href="#" className="hover:text-foreground transition-colors">Instagram</a>
-            <a href="#" className="hover:text-foreground transition-colors">LinkedIn</a>
-            <a href="#" className="hover:text-foreground transition-colors">Twitter</a>
+        {/* Bottom Bar */}
+        <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
+          <span className="text-[10px] uppercase tracking-[0.5em] text-white/20 font-heading">
+            © {currentYear} MERCAVELLE — ALL RIGHTS RESERVED
+          </span>
+          <div className="flex gap-12">
+            <Link href="/vault/privacy" className="text-[10px] uppercase tracking-[0.5em] text-white/20 hover:text-gold transition-colors font-heading">Privacy Protocol</Link>
+            <Link href="/vault/terms" className="text-[10px] uppercase tracking-[0.5em] text-white/20 hover:text-gold transition-colors font-heading">Terms of Access</Link>
           </div>
         </div>
+      </div>
+
+      {/* Extreme Bottom Text */}
+      <div className="mt-20 flex justify-center opacity-5 select-none pointer-events-none">
+        <h1 className="text-[15vw] leading-none font-heading font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-t from-gold to-white">MERC.</h1>
       </div>
     </footer>
   );
